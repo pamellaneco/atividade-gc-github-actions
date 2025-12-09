@@ -1,0 +1,21 @@
+name: Atividade 1 - Pipeline Simples
+
+on: [push]
+
+jobs:
+  demonstracao-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+
+      - name: Executar Comandos de Teste
+        run: |
+          echo "Pipeline executada com sucesso!"
+          echo "Listando arquivos do repositório:"
+          ls -la
